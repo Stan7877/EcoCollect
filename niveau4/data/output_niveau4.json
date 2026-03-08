@@ -1,0 +1,50 @@
+{
+  "tournees_optimisees": [
+    {
+      "camion_id": 1,
+      "points_ordre": [
+        0,
+        10,
+        2,
+        7,
+        3,
+        9,
+        5,
+        8,
+        6,
+        4,
+        1,
+        0
+      ],
+      "distance_totale": 32.36,
+      "duree_estimee": 115.0,
+      "charge_finale": 1350,
+      "heure_depart": "08:00",
+      "heure_retour_estimee": "09:54",
+      "couts": {
+        "carburant": 14.7,
+        "maintenance": 9.8,
+        "conducteur": 48.05,
+        "fixe": 50.0,
+        "total": 122.54
+      },
+      "faisable": true,
+      "raison_infaisabilite": ""
+    }
+  ],
+  "performance": {
+    "distance_totale": 32.36,
+    "duree_moyenne_tournee": 114.7,
+    "ecart_type_charge": 0.0,
+    "taux_utilisation_camions": 24.5,
+    "nombre_tournees": 1,
+    "nombre_points_visites": 10,
+    "cout_total": 122.54,
+    "amelioration_vs_initial": 40.8
+  },
+  "visualisations": {
+    "carte": "output\\tournees_carte.png",
+    "gantt": "output\\gantt_tournees.png",
+    "statistiques": "output\\stats_detaillees.csv"
+  }
+}

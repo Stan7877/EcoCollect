@@ -1,0 +1,162 @@
+{
+  "simulation_resultats": {
+    "jour_1": {
+      "tournees_executees": 1,
+      "distance_totale": 14.14,
+      "emissions_co2": 1.7,
+      "couts_totaux": 0.0,
+      "evenements": [
+        {
+          "type": "demande_speciale",
+          "details": {
+            "type_dechet": "dechets_verts",
+            "point_id": 5,
+            "volume_estime": 82,
+            "urgence": "haute"
+          }
+        },
+        {
+          "type": "trafic_intense",
+          "details": {
+            "zones_affectees": [
+              2,
+              4
+            ],
+            "vitesse_reduite": 0.6207552024538688,
+            "duree_minutes": 39
+          }
+        },
+        {
+          "type": "trafic_intense",
+          "details": {
+            "zones_affectees": [
+              1,
+              4
+            ],
+            "vitesse_reduite": 0.41759991196589163,
+            "duree_minutes": 21
+          }
+        },
+        {
+          "type": "demande_speciale",
+          "details": {
+            "type_dechet": "dechets_verre",
+            "point_id": 4,
+            "volume_estime": 130,
+            "urgence": "haute"
+          }
+        }
+      ],
+      "satisfaction_moyenne": 100.0
+    }
+  },
+  "front_pareto": [
+    {
+      "solution_id": 1,
+      "scores": {
+        "cout": 0.0,
+        "co2": 0.0,
+        "satisfaction": 100.0,
+        "equite": 0.0
+      },
+      "dominance": "non_dominee"
+    },
+    {
+      "solution_id": 2,
+      "scores": {
+        "cout": 0.0,
+        "co2": 0.0,
+        "satisfaction": 100.0,
+        "equite": 0.0
+      },
+      "dominance": "non_dominee"
+    },
+    {
+      "solution_id": 3,
+      "scores": {
+        "cout": 0.0,
+        "co2": 0.0,
+        "satisfaction": 100.0,
+        "equite": 0.0
+      },
+      "dominance": "non_dominee"
+    },
+    {
+      "solution_id": 4,
+      "scores": {
+        "cout": 0.0,
+        "co2": 0.0,
+        "satisfaction": 100.0,
+        "equite": 0.0
+      },
+      "dominance": "non_dominee"
+    },
+    {
+      "solution_id": 5,
+      "scores": {
+        "cout": 0.0,
+        "co2": 0.0,
+        "satisfaction": 100.0,
+        "equite": 0.0
+      },
+      "dominance": "non_dominee"
+    }
+  ],
+  "solutions_strategies": {
+    "equilibre": {
+      "scores": {
+        "cout": 0.0,
+        "co2": 0.0,
+        "satisfaction": 100.0,
+        "equite": 0.0
+      },
+      "nb_tournees": 0
+    },
+    "eco": {
+      "scores": {
+        "cout": 0.0,
+        "co2": 0.0,
+        "satisfaction": 100.0,
+        "equite": 0.0
+      },
+      "nb_tournees": 0
+    },
+    "rapide": {
+      "scores": {
+        "cout": 0.0,
+        "co2": 0.0,
+        "satisfaction": 100.0,
+        "equite": 0.0
+      },
+      "nb_tournees": 0
+    },
+    "equitable": {
+      "scores": {
+        "cout": 0.0,
+        "co2": 0.0,
+        "satisfaction": 100.0,
+        "equite": 0.0
+      },
+      "nb_tournees": 0
+    }
+  },
+  "recommandations": [],
+  "dashboard": {
+    "indicateurs_temps_reel": {
+      "co2_instantane": 1.7,
+      "couts_cumules": 74.48,
+      "taux_remplissage_moyen": 53.8,
+      "points_urgents_actuels": [],
+      "camions_en_operation": 1,
+      "satisfaction": 65.1,
+      "heure_actuelle": "20:00"
+    },
+    "alertes_actives": []
+  },
+  "statistiques_globales": {
+    "total_evenements": 4,
+    "total_pannes": 0,
+    "total_replannifications": 1,
+    "points_urgents_traites": 1
+  }
+}

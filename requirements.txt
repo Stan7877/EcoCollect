@@ -1,0 +1,4 @@
+# Projet Collecte Déchets - Dependencies
+
+# Pas de dépendances externes requises pour le projet de base
+# Les modules utilisent uniquement la bibliothèque standard Python

@@ -1,0 +1,44 @@
+{
+  "depot": {
+    "id": 0,
+    "x": 0.0,
+    "y": 0.0,
+    "nom": "Centre de traitement"
+  },
+  "points_collecte": [
+    {"id": 1, "x": 2.5, "y": 3.1, "nom": "Quartier Nord"},
+    {"id": 2, "x": 5.2, "y": 4.8, "nom": "Centre Ville"},
+    {"id": 3, "x": 7.8, "y": 1.2, "nom": "Zone Industrielle"},
+    {"id": 4, "x": 3.5, "y": 7.2, "nom": "Quartier Est"},
+    {"id": 5, "x": 8.5, "y": 5.5, "nom": "Zone Commerciale"}
+  ],
+  "simulation": {
+    "duree_jours": 1,
+    "pas_temps_minutes": 30,
+    "heure_debut": "08:00",
+    "heure_fin": "18:00",
+    "generer_evenements": true
+  },
+  "capteurs_iot": [
+    {"point_id": 1, "type": "ultrason", "precision": 95, "frequence_mise_a_jour": 5, "seuils": {"avertissement": 70, "urgence": 90}},
+    {"point_id": 2, "type": "ultrason", "precision": 92, "frequence_mise_a_jour": 5, "seuils": {"avertissement": 75, "urgence": 95}},
+    {"point_id": 3, "type": "ultrason", "precision": 90, "frequence_mise_a_jour": 5, "seuils": {"avertissement": 80, "urgence": 92}},
+    {"point_id": 4, "type": "ultrason", "precision": 93, "frequence_mise_a_jour": 5, "seuils": {"avertissement": 70, "urgence": 85}},
+    {"point_id": 5, "type": "ultrason", "precision": 91, "frequence_mise_a_jour": 5, "seuils": {"avertissement": 75, "urgence": 90}}
+  ],
+  "configuration_vrp": {
+    "nombre_camions": 3,
+    "strategie_construction": "plus_proche_voisin"
+  },
+  "objectifs": [
+    {"nom": "cout", "type": "minimiser", "poids": 0.3},
+    {"nom": "co2", "type": "minimiser", "poids": 0.3},
+    {"nom": "satisfaction", "type": "maximiser", "poids": 0.2},
+    {"nom": "equite", "type": "maximiser", "poids": 0.2}
+  ],
+  "evenements_aleatoires": [
+    {"type": "panne_camion", "probabilite": 0.05, "duree_moyenne": 120, "impact": "redistribution_points"},
+    {"type": "trafic_intense", "probabilite": 0.15, "zone": [1, 3, 5], "impact": {"vitesse_reduite": 0.5}},
+    {"type": "demande_speciale", "probabilite": 0.1, "exemples": ["dechets_verre", "encombrants"]}
+  ]
+}

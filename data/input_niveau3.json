@@ -1,0 +1,34 @@
+{
+  "creneaux": [
+    {"id": 1, "debut": "08:00", "fin": "10:00", "jour": "lundi", "niveau_congestion": 1.2, "zones_exclusives": []},
+    {"id": 2, "debut": "10:00", "fin": "12:00", "jour": "lundi", "niveau_congestion": 1.0, "zones_exclusives": []},
+    {"id": 3, "debut": "14:00", "fin": "16:00", "jour": "lundi", "niveau_congestion": 1.3, "zones_exclusives": []},
+    {"id": 4, "debut": "16:00", "fin": "18:00", "jour": "lundi", "niveau_congestion": 1.1, "zones_exclusives": []},
+    {"id": 5, "debut": "08:00", "fin": "10:00", "jour": "mardi", "niveau_congestion": 1.1, "zones_exclusives": []},
+    {"id": 6, "debut": "10:00", "fin": "12:00", "jour": "mardi", "niveau_congestion": 1.0, "zones_exclusives": []},
+    {"id": 7, "debut": "14:00", "fin": "16:00", "jour": "mardi", "niveau_congestion": 1.4, "zones_exclusives": []},
+    {"id": 8, "debut": "08:00", "fin": "10:00", "jour": "mercredi", "niveau_congestion": 1.0, "zones_exclusives": []},
+    {"id": 9, "debut": "10:00", "fin": "12:00", "jour": "mercredi", "niveau_congestion": 1.2, "zones_exclusives": []},
+    {"id": 10, "debut": "08:00", "fin": "10:00", "jour": "jeudi", "niveau_congestion": 1.1, "zones_exclusives": []}
+  ],
+  "contraintes_temporelles": {
+    "fenetres_zone": [
+      {"zone_id": 1, "debut": "06:00", "fin": "18:00"},
+      {"zone_id": 2, "debut": "08:00", "fin": "20:00"},
+      {"zone_id": 3, "debut": "06:00", "fin": "22:00"},
+      {"zone_id": 4, "debut": "08:00", "fin": "18:00"},
+      {"zone_id": 5, "debut": "10:00", "fin": "16:00"}
+    ],
+    "pauses_obligatoires": [
+      {"camion_id": 1, "debut": "12:00", "duree": 1},
+      {"camion_id": 2, "debut": "12:30", "duree": 0.5},
+      {"camion_id": 3, "debut": "12:00", "duree": 1}
+    ],
+    "zones_interdites_nuit": [1, 2]
+  },
+  "horizon_planification": {
+    "date_debut": "2026-03-02",
+    "date_fin": "2026-03-05",
+    "pas_temps": 30
+  }
+}

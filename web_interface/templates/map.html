@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte Interactive - WasteCollect AI</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-bg: #1a1d23;
+            --sidebar-text: #a0aec0;
+            --accent-blue: #3182ce;
+            --accent-green: #38a169;
+            --accent-red: #e53e3e;
+            --accent-yellow: #d69e2e;
+            --accent-purple: #805ad5;
+            --bg-dark: #0f1419;
+            --card-bg: #1a1d23;
+            --text-primary: #e2e8f0;
+            --text-secondary: #a0aec0;
+            --border-color: #2d3748;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .map-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 320px;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-brand {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-brand i {
+            color: var(--accent-blue);
+        }
+
+        .sidebar-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            color: var(--sidebar-text);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            color: var(--accent-blue);
+            border-bottom: 2px solid var(--accent-blue);
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Map */
+        #map {
+            flex: 1;
+            height: 100%;
+        }
+
+        /* Controls Panel */
+        .controls-panel {
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+            background: var(--card-bg);
+        }
+
+        .control-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .control-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            min-width: 60px;
+        }
+
+        .speed-slider {
+            flex: 1;
+            height: 6px;
+            -webkit-appearance: none;
+            background: var(--border-color);
+            border-radius: 3px;
+            outline: none;
+        }
+
+        .speed-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .speed-value {
+            font-size: 12px;
+            font-weight: 600;
+            min-width: 30px;
+            text-align: right;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2c5282;
+        }
+
+        .btn-danger {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c53030;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+        }
+
+        /* Legend */
+        .legend {
+            background: var(--card-bg);
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .legend-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            color: var(--text-secondary);
+        }
+
+        .legend-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .legend-icon.depot {
+            background: var(--accent-blue);
+            color: white;
+        }
+
+        .legend-icon.low {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .legend-icon.medium {
+            background: var(--accent-yellow);
+            color: white;
+        }
+
+        .legend-icon.high {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        .legend-icon.truck {
+            background: var(--accent-purple);
+            color: white;
+        }
+
+        /* Info Panel */
+        .info-panel {
+            background: rgba(26, 29, 35, 0.95);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .info-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+
+        .info-label {
+            color: var(--text-secondary);
+        }
+
+        .info-value {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        /* Route List */
+        .route-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .route-item {
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .route-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .route-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .route-name {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .route-distance {
+            font-size: 12px;
+            color: var(--accent-blue);
+        }
+
+        .route-path {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        /* Status Bar */
+        .status-bar {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-dot.green {
+            background: var(--accent-green);
+        }
+
+        .status-dot.yellow {
+            background: var(--accent-yellow);
+        }
+
+        .status-dot.red {
+            background: var(--accent-red);
+        }
+
+        /* Truck Animation */
+        .truck-marker {
+            animation: truckPulse 2s infinite;
+        }
+
+        @keyframes truckPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Layer Controls */
+        .layer-controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .layer-toggle {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 11px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .layer-toggle:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .layer-toggle.active {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: white;
+        }
+
+        /* Loading */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-color);
+            border-top-color: var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Leaflet Customizations */
+        .leaflet-container {
+            background: #1a1d23;
+        }
+
+        .leaflet-popup-content-wrapper {
+            background: var(--card-bg);
+            color: var(--text-primary);
+            border-radius: 8px;
+        }
+
+        .leaflet-popup-tip {
+            background: var(--card-bg);
+        }
+
+        .leaflet-popup-content {
+            margin: 10px;
+        }
+
+        .popup-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .popup-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .popup-label {
+            color: var(--text-secondary);
+        }
+
+        /* Back button */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 340px;
+            z-index: 999;
+            padding: 8px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .back-btn:hover {
+            border-color: var(--accent-blue);
+        }
+    </style>
+</head>
+<body>
+    <a href="/dashboard" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Retour au Dashboard
+    </a>
+
+    <div class="map-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <i class="fas fa-truck-loading"></i>
+                    Carte Interactive
+                </div>
+            </div>
+
+            <div class="sidebar-tabs">
+                <button class="tab-btn active" data-tab="points">Points</button>
+                <button class="tab-btn" data-tab="routes">Routes</button>
+                <button class="tab-btn" data-tab="legend">Légende</button>
+            </div>
+
+            <div class="sidebar-content">
+                <!-- Points Tab -->
+                <div class="tab-content active" id="tab-points">
+                    <div id="pointsList">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            Chargement...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Routes Tab -->
+                <div class="tab-content" id="tab-routes">
+                    <div id="routesList">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                            Chargement...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legend Tab -->
+                <div class="tab-content" id="tab-legend">
+                    <div class="legend">
+                        <div class="legend-title">Légende</div>
+                        <div class="legend-item">
+                            <div class="legend-icon depot"><i class="fas fa-home"></i></div>
+                            <span>Dépôt</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-icon low"><i class="fas fa-circle"></i></div>
+                            <span>Point - Faible remplissage</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-icon medium"><i class="fas fa-circle"></i></div>
+                            <span>Point - Moyen remplissage</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-icon high"><i class="fas fa-exclamation"></i></div>
+                            <span>Point - Urgent</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-icon truck"><i class="fas fa-truck"></i></div>
+                            <span>Camion en circulation</span>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <div class="legend-title">Couches</div>
+                        <div class="layer-controls">
+                            <button class="layer-toggle active" data-layer="points">Points</button>
+                            <button class="layer-toggle active" data-layer="routes">Routes</button>
+                            <button class="layer-toggle active" data-layer="trucks">Camions</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="controls-panel">
+                <div class="control-row">
+                    <span class="control-label">Vitesse</span>
+                    <input type="range" class="speed-slider" id="speedSlider" min="1" max="50" value="5">
+                    <span class="speed-value" id="speedValue">5x</span>
+                </div>
+                <div class="control-row">
+                    <button class="btn btn-primary" id="playBtn">
+                        <i class="fas fa-play"></i> Démarrer
+                    </button>
+                    <button class="btn btn-outline" id="resetBtn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-dot green" id="statusDot"></span>
+                    <span id="statusText">Prêt</span>
+                </div>
+                <div class="status-item">
+                    <i class="fas fa-clock"></i>
+                    <span id="simTime">--:--</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Map -->
+        <div id="map"></div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Initialize map
+        const map = L.map('map').setView([3.5, 5], 10);
+
+        // Dark map tiles
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 20
+        }).addTo(map);
+
+        // Data storage
+        let points = [];
+        let routes = [];
+        let trucks = [];
+        let simulationRunning = false;
+        let simulationInterval = null;
+        let currentTime = 0;
+        let animationSpeed = 5;
+
+        // Layers
+        const pointsLayer = L.layerGroup().addTo(map);
+        const routesLayer = L.layerGroup().addTo(map);
+        const trucksLayer = L.layerGroup().addTo(map);
+
+        // Custom icons
+        const icons = {
+            depot: L.divIcon({
+                className: 'custom-marker',
+                html: '<div style="background: #3182ce; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3);"><i class="fas fa-home"></i></div>',
+                iconSize: [24, 24],
+                iconAnchor: [12, 12]
+            }),
+            low: L.divIcon({
+                className: 'custom-marker',
+                html: '<div style="background: #38a169; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 9px; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3);"></div>',
+                iconSize: [18, 18],
+                iconAnchor: [9, 9]
+            }),
+            medium: L.divIcon({
+                className: 'custom-marker',
+                html: '<div style="background: #d69e2e; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 9px; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3);"></div>',
+                iconSize: [18, 18],
+                iconAnchor: [9, 9]
+            }),
+            high: L.divIcon({
+                className: 'custom-marker',
+                html: '<div style="background: #e53e3e; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 10px; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3);"><i class="fas fa-exclamation"></i></div>',
+                iconSize: [20, 20],
+                iconAnchor: [10, 10]
+            }),
+            truck: L.divIcon({
+                className: 'custom-marker truck-marker',
+                html: '<div style="background: #805ad5; width: 24px; height: 24px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; border: 2px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.3);"><i class="fas fa-truck"></i></div>',
+                iconSize: [24, 24],
+                iconAnchor: [12, 12]
+            })
+        };
+
+        // Load data from API
+        async function loadData() {
+            try {
+                // Load niveau1 data (graph points)
+                const n1Res = await fetch('/api/niveau1/input');
+                const n1Data = await n1Res.json();
+                
+                // Extract points
+                points = [];
+                
+                // Add depot
+                if (n1Data.depot) {
+                    points.push({
+                        id: n1Data.depot.id,
+                        x: n1Data.depot.x,
+                        y: n1Data.depot.y,
+                        nom: n1Data.depot.nom,
+                        type: 'depot',
+                        fillLevel: 0
+                    });
+                }
+                
+                // Add collection points
+                if (n1Data.points_collecte) {
+                    n1Data.points_collecte.forEach((p, i) => {
+                        points.push({
+                            id: p.id,
+                            x: p.x,
+                            y: p.y,
+                            nom: p.nom || `Point ${p.id}`,
+                            type: 'collection',
+                            fillLevel: Math.random() * 100 // Simulated for demo
+                        });
+                    });
+                }
+
+                // Load routes from optimized VRP
+                const n4Res = await fetch('/api/niveau4');
+                const n4Data = await n4Res.json();
+                
+                if (n4Data.tournees_optimisees) {
+                    routes = n4Data.tournees_optimisees;
+                }
+
+                // Render
+                renderPoints();
+                renderRoutes();
+                updateUI();
+
+            } catch (error) {
+                console.error('Error loading data:', error);
+                // Use demo data
+                points = [
+                    { id: 0, x: 0, y: 0, nom: 'Dépôt', type: 'depot', fillLevel: 0 },
+                    { id: 1, x: 2.5, y: 3.1, nom: 'Quartier Nord', type: 'collection', fillLevel: 45 },
+                    { id: 2, x: 5.2, y: 4.8, nom: 'Centre Ville', type: 'collection', fillLevel: 72 },
+                    { id: 3, x: 7.8, y: 1.2, nom: 'Zone Industrielle', type: 'collection', fillLevel: 88 },
+                    { id: 4, x: 3.5, y: 7.2, nom: 'Quartier Est', type: 'collection', fillLevel: 33 },
+                    { id: 5, x: 8.5, y: 5.5, nom: 'Zone Commerciale', type: 'collection', fillLevel: 61 }
+                ];
+                
+                renderPoints();
+                updateUI();
+            }
+        }
+
+        // Render points
+        function renderPoints() {
+            pointsLayer.clearLayers();
+            
+            // Calculate bounds
+            const bounds = [];
+            
+            points.forEach(point => {
+                let icon;
+                if (point.type === 'depot') {
+                    icon = icons.depot;
+                } else if (point.fillLevel >= 80) {
+                    icon = icons.high;
+                } else if (point.fillLevel >= 50) {
+                    icon = icon = icons.medium;
+                } else {
+                    icon = icons.low;
+                }
+                
+                const marker = L.marker([point.y, point.x], { icon })
+                    .bindPopup(`
+                        <div class="popup-title">${point.nom}</div>
+                        <div class="popup-row">
+                            <span class="popup-label">ID:</span>
+                            <span>${point.id}</span>
+                        </div>
+                        <div class="popup-row">
+                            <span class="popup-label">Type:</span>
+                            <span>${point.type === 'depot' ? 'Dépôt' : 'Point de collecte'}</span>
+                        </div>
+                        ${point.type !== 'depot' ? `
+                        <div class="popup-row">
+                            <span class="popup-label">Remplissage:</span>
+                            <span>${point.fillLevel.toFixed(0)}%</span>
+                        </div>
+                        ` : ''}
+                    `);
+                
+                marker.addTo(pointsLayer);
+                bounds.push([point.y, point.x]);
+            });
+            
+            if (bounds.length > 0) {
+                map.fitBounds(bounds, { padding: [50, 50] });
+            }
+        }
+
+        // Render routes
+        function renderRoutes() {
+            routesLayer.clearLayers();
+            
+            const colors = ['#3182ce', '#38a169', '#e53e3e', '#d69e2e', '#805ad5', '#dd6b20'];
+            
+            routes.forEach((route, i) => {
+                if (!route.points_ordre || route.points_ordre.length < 2) return;
+                
+                const routePoints = route.points_ordre.map(id => {
+                    const point = points.find(p => p.id === id);
+                    return point ? [point.y, point.x] : null;
+                }).filter(p => p !== null);
+                
+                if (routePoints.length >= 2) {
+                    const polyline = L.polyline(routePoints, {
+                        color: colors[i % colors.length],
+                        weight: 3,
+                        opacity: 0.8
+                    }).bindPopup(`
+                        <div class="popup-title">Route Camion ${route.camion_id}</div>
+                        <div class="popup-row">
+                            <span class="popup-label">Distance:</span>
+                            <span>${route.distance_totale} km</span>
+                        </div>
+                        <div class="popup-row">
+                            <span class="popup-label">Départ:</span>
+                            <span>${route.heure_depart}</span>
+                        </div>
+                        <div class="popup-row">
+                            <span class="popup-label">Retour:</span>
+                            <span>${route.heure_retour_estimee}</span>
+                        </div>
+                    `);
+                    
+                    polyline.addTo(routesLayer);
+                }
+            });
+        }
+
+        // Render trucks
+        function renderTrucks() {
+            trucksLayer.clearLayers();
+            
+            // Demo trucks on routes
+            if (routes.length > 0 && simulationRunning) {
+                const colors = ['#3182ce', '#38a169', '#e53e3e'];
+                
+                routes.forEach((route, i) => {
+                    if (!route.points_ordre || route.points_ordre.length < 2) return;
+                    
+                    // Simulate truck position based on time
+                    const progress = (currentTime % 100) / 100;
+const pointIndex = Math.floor(progress * (route.points_ordre.length - 1));
+                    
+                    if (points[route.points_ordre[pointIndex]]) {
+                        const pos = points[route.points_ordre[pointIndex]];
+                        const marker = L.marker([pos.y, pos.x], { icon: icons.truck });
+                        marker.bindPopup(`Camion ${route.camion_id} en route`);
+                        marker.addTo(trucksLayer);
+                    }
+                });
+            }
+        }
+
+        // Update UI
+        function updateUI() {
+            // Points list
+            const pointsList = document.getElementById('pointsList');
+            pointsList.innerHTML = points.map(p => `
+                <div class="info-panel" onclick="focusPoint(${p.id})">
+                    <div class="info-title">${p.nom}</div>
+                    <div class="info-row">
+                        <span class="info-label">ID:</span>
+                        <span class="info-value">${p.id}</span>
+                    </div>
+                    ${p.type !== 'depot' ? `
+                    <div class="info-row">
+                        <span class="info-label">Remplissage:</span>
+                        <span class="info-value" style="color: ${p.fillLevel >= 80 ? '#e53e3e' : p.fillLevel >= 50 ? '#d69e2e' : '#38a169'}">${p.fillLevel.toFixed(0)}%</span>
+                    </div>
+                    ` : ''}
+                </div>
+            `).join('');
+            
+            // Routes list
+            const routesList = document.getElementById('routesList');
+            if (routes.length > 0) {
+                routesList.innerHTML = routes.map((r, i) => `
+                    <div class="route-item" onclick="focusRoute(${i})">
+                        <div class="route-header">
+                            <span class="route-name">Camion ${r.camion_id}</span>
+                            <span class="route-distance">${r.distance_totale} km</span>
+                        </div>
+                        <div class="route-path">${r.points_ordre ? r.points_ordre.join(' → ') : ''}</div>
+                    </div>
+                `).join('');
+            } else {
+                routesList.innerHTML = '<p style="color: var(--text-secondary); font-size: 13px;">Aucune route optimisée. Lancez d\'abord l\'optimisation VRP.</p>';
+            }
+        }
+
+        // Focus on point
+        function focusPoint(id) {
+            const point = points.find(p => p.id === id);
+            if (point) {
+                map.setView([point.y, point.x], 14);
+            }
+        }
+
+        // Focus on route
+        function focusRoute(index) {
+            const route = routes[index];
+            if (route && route.points_ordre) {
+                const routePoints = route.points_ordre.map(id => {
+                    const p = points.find(pt => pt.id === id);
+                    return p ? [p.y, p.x] : null;
+                }).filter(p => p !== null);
+                
+                if (routePoints.length > 0) {
+                    const bounds = L.latLngBounds(routePoints);
+                    map.fitBounds(bounds);
+                }
+            }
+        }
+
+        // Tab navigation
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const tab = this.dataset.tab;
+                
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.getElementById(`tab-${tab}`).classList.add('active');
+            });
+        });
+
+        // Layer toggles
+        document.querySelectorAll('.layer-toggle').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.toggle('active');
+                const layer = this.dataset.layer;
+                
+                if (layer === 'points') {
+                    simulationRunning ? pointsLayer.addTo(map) : map.removeLayer(pointsLayer);
+                } else if (layer === 'routes') {
+                    routesLayer.getLayers().length > 0 ? routesLayer.addTo(map) : map.removeLayer(routesLayer);
+                } else if (layer === 'trucks') {
+                    trucksLayer.getLayers().length > 0 ? trucksLayer.addTo(map) : map.removeLayer(trucksLayer);
+                }
+            });
+        });
+
+        // Speed slider
+        const speedSlider = document.getElementById('speedSlider');
+        const speedValue = document.getElementById('speedValue');
+        
+        speedSlider.addEventListener('input', function() {
+            animationSpeed = parseInt(this.value);
+            speedValue.textContent = animationSpeed + 'x';
+        });
+
+        // Play button
+        const playBtn = document.getElementById('playBtn');
+        const statusDot = document.getElementById('statusDot');
+        const statusText = document.getElementById('statusText');
+        
+        playBtn.addEventListener('click', function() {
+            simulationRunning = !simulationRunning;
+            
+            if (simulationRunning) {
+                playBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+                playBtn.classList.remove('btn-primary');
+                playBtn.classList.add('btn-danger');
+                statusDot.className = 'status-dot yellow';
+                statusText.textContent = 'Simulation en cours';
+                
+                simulationInterval = setInterval(() => {
+                    currentTime += animationSpeed;
+                    if (currentTime > 100) currentTime = 0;
+                    
+                    // Update time display
+                    const hours = 8 + Math.floor(currentTime / 60);
+                    const minutes = (currentTime % 60);
+                    document.getElementById('simTime').textContent = 
+                        `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+                    
+                    renderTrucks();
+                }, 1000);
+            } else {
+                playBtn.innerHTML = '<i class="fas fa-play"></i> Démarrer';
+                playBtn.classList.remove('btn-danger');
+                playBtn.classList.add('btn-primary');
+                statusDot.className = 'status-dot green';
+                statusText.textContent = 'Prêt';
+                
+                if (simulationInterval) {
+                    clearInterval(simulationInterval);
+                }
+            }
+        });
+
+        // Reset button
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            currentTime = 0;
+            document.getElementById('simTime').textContent = '--:--';
+            trucksLayer.clearLayers();
+            
+            if (simulationRunning) {
+                playBtn.click(); // Stop simulation
+            }
+            
+            // Reset map view
+            if (points.length > 0) {
+                const bounds = points.map(p => [p.y, p.x]);
+                map.fitBounds(bounds, { padding: [50, 50] });
+            }
+        });
+
+        // Initialize
+        loadData();
+    </script>
+</body>
+</html>

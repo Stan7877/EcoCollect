@@ -1,0 +1,54 @@
+{
+  "solutions_pareto": [
+    {
+      "solution_id": 1,
+      "cout": 104.19,
+      "co2": 3.21,
+      "satisfaction": 100.0,
+      "equite": 100.0
+    },
+    {
+      "solution_id": 2,
+      "cout": 104.19,
+      "co2": 3.21,
+      "satisfaction": 100.0,
+      "equite": 100.0
+    },
+    {
+      "solution_id": 3,
+      "cout": 104.19,
+      "co2": 3.21,
+      "satisfaction": 100.0,
+      "equite": 100.0
+    },
+    {
+      "solution_id": 4,
+      "cout": 104.19,
+      "co2": 3.21,
+      "satisfaction": 100.0,
+      "equite": 100.0
+    },
+    {
+      "solution_id": 5,
+      "cout": 104.19,
+      "co2": 3.21,
+      "satisfaction": 100.0,
+      "equite": 100.0
+    }
+  ],
+  "simulation_resultats": {
+    "tournees_executees": 2,
+    "distance_totale": 36.03,
+    "emissions_co2": 4.32,
+    "evenements_total": 2,
+    "replannifications": 2,
+    "points_urgents_traites": 2
+  },
+  "dashboard": {
+    "satisfaction": 77.7,
+    "co2_total": 4.32,
+    "taux_remplissage_moyen": 36.6,
+    "alertes_actives": 0
+  },
+  "timestamp": "2026-03-02T11:47:58.641076"
+}

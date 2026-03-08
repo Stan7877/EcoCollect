@@ -1,0 +1,157 @@
+{
+  "planification_hebdomadaire": {
+    "lundi": [
+      {
+        "camion_id": 1,
+        "zone_id": 3,
+        "creneau": {
+          "debut": "08:00",
+          "fin": "10:00"
+        },
+        "taches": [
+          {
+            "point_id": 6,
+            "ordre": 1,
+            "heure_estimee": "08:00"
+          },
+          {
+            "point_id": 7,
+            "ordre": 2,
+            "heure_estimee": "08:15"
+          },
+          {
+            "point_id": 8,
+            "ordre": 3,
+            "heure_estimee": "08:30"
+          }
+        ],
+        "duree_totale": 45,
+        "retard_estime": 0
+      },
+      {
+        "camion_id": 3,
+        "zone_id": 4,
+        "creneau": {
+          "debut": "08:00",
+          "fin": "10:00"
+        },
+        "taches": [
+          {
+            "point_id": 9,
+            "ordre": 1,
+            "heure_estimee": "08:00"
+          },
+          {
+            "point_id": 10,
+            "ordre": 2,
+            "heure_estimee": "08:15"
+          }
+        ],
+        "duree_totale": 30,
+        "retard_estime": 0
+      },
+      {
+        "camion_id": 2,
+        "zone_id": 2,
+        "creneau": {
+          "debut": "08:00",
+          "fin": "10:00"
+        },
+        "taches": [
+          {
+            "point_id": 4,
+            "ordre": 1,
+            "heure_estimee": "08:00"
+          },
+          {
+            "point_id": 5,
+            "ordre": 2,
+            "heure_estimee": "08:15"
+          }
+        ],
+        "duree_totale": 30,
+        "retard_estime": 0
+      },
+      {
+        "camion_id": 3,
+        "zone_id": 1,
+        "creneau": {
+          "debut": "10:00",
+          "fin": "12:00"
+        },
+        "taches": [
+          {
+            "point_id": 1,
+            "ordre": 1,
+            "heure_estimee": "10:00"
+          },
+          {
+            "point_id": 2,
+            "ordre": 2,
+            "heure_estimee": "10:15"
+          },
+          {
+            "point_id": 3,
+            "ordre": 3,
+            "heure_estimee": "10:30"
+          }
+        ],
+        "duree_totale": 45,
+        "retard_estime": 0
+      },
+      {
+        "camion_id": 3,
+        "zone_id": 5,
+        "creneau": {
+          "debut": "14:00",
+          "fin": "16:00"
+        },
+        "taches": [
+          {
+            "point_id": 11,
+            "ordre": 1,
+            "heure_estimee": "14:00"
+          }
+        ],
+        "duree_totale": 15,
+        "retard_estime": 0
+      }
+    ],
+    "mardi": []
+  },
+  "indicateurs": {
+    "taux_occupation": 27.5,
+    "respect_horaires": 100.0,
+    "congestion_moyenne": 1.18,
+    "retard_moyen": 0.0,
+    "nombre_camions_utilises": 3,
+    "nombre_affectations": 5
+  },
+  "assignations": [
+    {
+      "camion_id": 1,
+      "zone_id": 3,
+      "creneau_id": 1
+    },
+    {
+      "camion_id": 3,
+      "zone_id": 4,
+      "creneau_id": 1
+    },
+    {
+      "camion_id": 2,
+      "zone_id": 2,
+      "creneau_id": 1
+    },
+    {
+      "camion_id": 3,
+      "zone_id": 1,
+      "creneau_id": 2
+    },
+    {
+      "camion_id": 3,
+      "zone_id": 5,
+      "creneau_id": 3
+    }
+  ]
+}

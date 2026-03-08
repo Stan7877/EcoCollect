@@ -1,0 +1,1 @@
+import{j as e}from"./index-Cb60c2rE.js";function u({loading:s=!1,selected:a=!1,children:n,className:i="",...t}){return e.jsxs("button",{...t,className:`${i} ${a?"is-selected":""}`.trim(),"aria-busy":s,disabled:s||t.disabled,children:[s&&e.jsx("span",{className:"btn-spinner","aria-hidden":"true"}),e.jsx("span",{children:n})]})}export{u as A};

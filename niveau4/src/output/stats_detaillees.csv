@@ -1,0 +1,30 @@
+STATISTIQUES GÉNÉRALES
+Métrique,Valeur
+nombre_tournees,1
+distance_totale,31.75
+distance_moyenne,31.75
+distance_min,31.75
+distance_max,31.75
+duree_moyenne,113.5
+duree_totale,113.5
+charge_totale,1410
+charge_moyenne,1410.0
+cout_total,121.53
+cout_moyen,121.53
+
+STATISTIQUES PAR CAMION
+camion_id,nombre_points,distance,duree,charge,taux_utilisation,cout,heure_depart,heure_retour
+1,10,31.75,113.5,1410,28.2,121.53,08:00,09:53
+
+STATISTIQUES PAR POINT
+point_id,coordonnees,nombre_visites,volume
+1,"{'x': 2.5, 'y': 3.1}",1,120
+2,"{'x': 5.2, 'y': 4.8}",1,150
+3,"{'x': 7.8, 'y': 1.2}",1,200
+4,"{'x': 3.5, 'y': 7.2}",1,100
+5,"{'x': 8.5, 'y': 5.5}",1,180
+6,"{'x': 1.0, 'y': 5.0}",1,90
+7,"{'x': 6.0, 'y': 2.5}",1,130
+8,"{'x': 4.0, 'y': 8.5}",1,160
+9,"{'x': 9.0, 'y': 3.0}",1,110
+10,"{'x': 2.0, 'y': 1.5}",1,170

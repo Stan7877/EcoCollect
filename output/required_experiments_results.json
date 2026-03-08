@@ -1,0 +1,410 @@
+{
+  "results": [
+    {
+      "experiment": {
+        "id": "test1",
+        "label": "TEST 1",
+        "trucks": 5,
+        "points": 50,
+        "seed": 501
+      },
+      "setup": {
+        "num_points": 50,
+        "num_trucks": 5,
+        "seed": 501
+      },
+      "snap": {
+        "snapped_depot": 0,
+        "snapped_points": 0,
+        "mode": "skipped_for_runtime"
+      },
+      "performance": {
+        "levels_ms": {
+          "niveau1": 27.78,
+          "niveau2": 0.64,
+          "niveau3": 0.43,
+          "niveau4": 32.71,
+          "niveau5": 1.11
+        },
+        "total_ms": 62.81
+      },
+      "vrp": {
+        "strategy": "optimized",
+        "total_road_distance_m": 147021.24,
+        "total_road_distance_km": 147.021,
+        "total_waste_kg": 16823.45,
+        "average_efficiency_ton_per_km": 0.1149,
+        "per_truck_metrics": [
+          {
+            "truck_id": "T1",
+            "distance_km": 29.713,
+            "waste_collected_kg": 3367.9,
+            "tonnage_per_km": 0.1133
+          },
+          {
+            "truck_id": "T2",
+            "distance_km": 26.061,
+            "waste_collected_kg": 3372.95,
+            "tonnage_per_km": 0.1294
+          },
+          {
+            "truck_id": "T3",
+            "distance_km": 30.155,
+            "waste_collected_kg": 3353.17,
+            "tonnage_per_km": 0.1112
+          },
+          {
+            "truck_id": "T4",
+            "distance_km": 31.211,
+            "waste_collected_kg": 3355.2,
+            "tonnage_per_km": 0.1075
+          },
+          {
+            "truck_id": "T5",
+            "distance_km": 29.881,
+            "waste_collected_kg": 3374.23,
+            "tonnage_per_km": 0.1129
+          }
+        ],
+        "naive_distance_m": 215497.03,
+        "optimized_distance_m": 131123.62,
+        "global_improvement_pct": 39.15,
+        "target_improvement_15pct_met": true,
+        "successful_routes": 5,
+        "failed_routes": 0,
+        "routing_success_rate_pct": 100.0,
+        "execution_time_ms": 32.67,
+        "routing_metrics": {
+          "calls": 0.0,
+          "cache_hits": 0.0,
+          "api_calls": 0.0,
+          "nearest_calls": 0.0,
+          "nearest_cache_hits": 0.0,
+          "nearest_api_calls": 0.0,
+          "avg_latency_ms": 0.0
+        }
+      },
+      "routing": {
+        "calls": 0.0,
+        "cache_hits": 0.0,
+        "api_calls": 0.0,
+        "nearest_calls": 0.0,
+        "nearest_cache_hits": 0.0,
+        "nearest_api_calls": 0.0,
+        "avg_latency_ms": 0.0
+      }
+    },
+    {
+      "experiment": {
+        "id": "test2",
+        "label": "TEST 2",
+        "trucks": 10,
+        "points": 100,
+        "seed": 1001
+      },
+      "setup": {
+        "num_points": 100,
+        "num_trucks": 10,
+        "seed": 1001
+      },
+      "snap": {
+        "snapped_depot": 0,
+        "snapped_points": 0,
+        "mode": "skipped_for_runtime"
+      },
+      "performance": {
+        "levels_ms": {
+          "niveau1": 253.03,
+          "niveau2": 1.24,
+          "niveau3": 0.76,
+          "niveau4": 58.66,
+          "niveau5": 1.63
+        },
+        "total_ms": 315.66
+      },
+      "vrp": {
+        "strategy": "optimized",
+        "total_road_distance_m": 290783.24,
+        "total_road_distance_km": 290.783,
+        "total_waste_kg": 36357.97,
+        "average_efficiency_ton_per_km": 0.1265,
+        "per_truck_metrics": [
+          {
+            "truck_id": "T1",
+            "distance_km": 27.223,
+            "waste_collected_kg": 3636.86,
+            "tonnage_per_km": 0.1336
+          },
+          {
+            "truck_id": "T2",
+            "distance_km": 28.055,
+            "waste_collected_kg": 3640.17,
+            "tonnage_per_km": 0.1297
+          },
+          {
+            "truck_id": "T3",
+            "distance_km": 33.755,
+            "waste_collected_kg": 3632.97,
+            "tonnage_per_km": 0.1076
+          },
+          {
+            "truck_id": "T4",
+            "distance_km": 29.054,
+            "waste_collected_kg": 3639.91,
+            "tonnage_per_km": 0.1253
+          },
+          {
+            "truck_id": "T5",
+            "distance_km": 32.726,
+            "waste_collected_kg": 3616.55,
+            "tonnage_per_km": 0.1105
+          },
+          {
+            "truck_id": "T6",
+            "distance_km": 24.449,
+            "waste_collected_kg": 3638.58,
+            "tonnage_per_km": 0.1488
+          },
+          {
+            "truck_id": "T7",
+            "distance_km": 31.345,
+            "waste_collected_kg": 3639.95,
+            "tonnage_per_km": 0.1161
+          },
+          {
+            "truck_id": "T8",
+            "distance_km": 31.696,
+            "waste_collected_kg": 3637.66,
+            "tonnage_per_km": 0.1148
+          },
+          {
+            "truck_id": "T9",
+            "distance_km": 27.77,
+            "waste_collected_kg": 3634.76,
+            "tonnage_per_km": 0.1309
+          },
+          {
+            "truck_id": "T10",
+            "distance_km": 24.711,
+            "waste_collected_kg": 3640.56,
+            "tonnage_per_km": 0.1473
+          }
+        ],
+        "naive_distance_m": 498215.55,
+        "optimized_distance_m": 257667.21,
+        "global_improvement_pct": 48.28,
+        "target_improvement_15pct_met": true,
+        "successful_routes": 10,
+        "failed_routes": 0,
+        "routing_success_rate_pct": 100.0,
+        "execution_time_ms": 58.6,
+        "routing_metrics": {
+          "calls": 0.0,
+          "cache_hits": 0.0,
+          "api_calls": 0.0,
+          "nearest_calls": 0.0,
+          "nearest_cache_hits": 0.0,
+          "nearest_api_calls": 0.0,
+          "avg_latency_ms": 0.0
+        }
+      },
+      "routing": {
+        "calls": 0.0,
+        "cache_hits": 0.0,
+        "api_calls": 0.0,
+        "nearest_calls": 0.0,
+        "nearest_cache_hits": 0.0,
+        "nearest_api_calls": 0.0,
+        "avg_latency_ms": 0.0
+      }
+    },
+    {
+      "experiment": {
+        "id": "test3",
+        "label": "TEST 3",
+        "trucks": 20,
+        "points": 500,
+        "seed": 5001
+      },
+      "setup": {
+        "num_points": 500,
+        "num_trucks": 20,
+        "seed": 5001
+      },
+      "snap": {
+        "snapped_depot": 0,
+        "snapped_points": 0,
+        "mode": "skipped_for_runtime"
+      },
+      "performance": {
+        "levels_ms": {
+          "niveau1": 1293.1,
+          "niveau2": 7.19,
+          "niveau3": 3.41,
+          "niveau4": 2582.34,
+          "niveau5": 7.31
+        },
+        "total_ms": 3894.75
+      },
+      "vrp": {
+        "strategy": "optimized",
+        "total_road_distance_m": 811154.04,
+        "total_road_distance_km": 811.154,
+        "total_waste_kg": 183400.03,
+        "average_efficiency_ton_per_km": 0.2289,
+        "per_truck_metrics": [
+          {
+            "truck_id": "T1",
+            "distance_km": 34.829,
+            "waste_collected_kg": 9168.57,
+            "tonnage_per_km": 0.2632
+          },
+          {
+            "truck_id": "T2",
+            "distance_km": 40.213,
+            "waste_collected_kg": 9171.58,
+            "tonnage_per_km": 0.2281
+          },
+          {
+            "truck_id": "T3",
+            "distance_km": 49.113,
+            "waste_collected_kg": 9172.99,
+            "tonnage_per_km": 0.1868
+          },
+          {
+            "truck_id": "T4",
+            "distance_km": 42.176,
+            "waste_collected_kg": 9172.15,
+            "tonnage_per_km": 0.2175
+          },
+          {
+            "truck_id": "T5",
+            "distance_km": 36.337,
+            "waste_collected_kg": 9168.14,
+            "tonnage_per_km": 0.2523
+          },
+          {
+            "truck_id": "T6",
+            "distance_km": 43.024,
+            "waste_collected_kg": 9170.11,
+            "tonnage_per_km": 0.2131
+          },
+          {
+            "truck_id": "T7",
+            "distance_km": 38.832,
+            "waste_collected_kg": 9167.64,
+            "tonnage_per_km": 0.2361
+          },
+          {
+            "truck_id": "T8",
+            "distance_km": 45.645,
+            "waste_collected_kg": 9169.53,
+            "tonnage_per_km": 0.2009
+          },
+          {
+            "truck_id": "T9",
+            "distance_km": 41.714,
+            "waste_collected_kg": 9168.66,
+            "tonnage_per_km": 0.2198
+          },
+          {
+            "truck_id": "T10",
+            "distance_km": 40.292,
+            "waste_collected_kg": 9168.55,
+            "tonnage_per_km": 0.2275
+          },
+          {
+            "truck_id": "T11",
+            "distance_km": 42.336,
+            "waste_collected_kg": 9173.35,
+            "tonnage_per_km": 0.2167
+          },
+          {
+            "truck_id": "T12",
+            "distance_km": 41.445,
+            "waste_collected_kg": 9168.68,
+            "tonnage_per_km": 0.2212
+          },
+          {
+            "truck_id": "T13",
+            "distance_km": 32.296,
+            "waste_collected_kg": 9168.24,
+            "tonnage_per_km": 0.2839
+          },
+          {
+            "truck_id": "T14",
+            "distance_km": 37.129,
+            "waste_collected_kg": 9172.85,
+            "tonnage_per_km": 0.2471
+          },
+          {
+            "truck_id": "T15",
+            "distance_km": 37.83,
+            "waste_collected_kg": 9167.82,
+            "tonnage_per_km": 0.2423
+          },
+          {
+            "truck_id": "T16",
+            "distance_km": 50.184,
+            "waste_collected_kg": 9168.78,
+            "tonnage_per_km": 0.1827
+          },
+          {
+            "truck_id": "T17",
+            "distance_km": 39.8,
+            "waste_collected_kg": 9169.82,
+            "tonnage_per_km": 0.2304
+          },
+          {
+            "truck_id": "T18",
+            "distance_km": 36.193,
+            "waste_collected_kg": 9170.84,
+            "tonnage_per_km": 0.2534
+          },
+          {
+            "truck_id": "T19",
+            "distance_km": 45.753,
+            "waste_collected_kg": 9168.53,
+            "tonnage_per_km": 0.2004
+          },
+          {
+            "truck_id": "T20",
+            "distance_km": 36.012,
+            "waste_collected_kg": 9173.2,
+            "tonnage_per_km": 0.2547
+          }
+        ],
+        "naive_distance_m": 2147141.02,
+        "optimized_distance_m": 725906.4,
+        "global_improvement_pct": 66.19,
+        "target_improvement_15pct_met": true,
+        "successful_routes": 20,
+        "failed_routes": 0,
+        "routing_success_rate_pct": 100.0,
+        "execution_time_ms": 2582.22,
+        "routing_metrics": {
+          "calls": 0.0,
+          "cache_hits": 0.0,
+          "api_calls": 0.0,
+          "nearest_calls": 0.0,
+          "nearest_cache_hits": 0.0,
+          "nearest_api_calls": 0.0,
+          "avg_latency_ms": 0.0
+        }
+      },
+      "routing": {
+        "calls": 0.0,
+        "cache_hits": 0.0,
+        "api_calls": 0.0,
+        "nearest_calls": 0.0,
+        "nearest_cache_hits": 0.0,
+        "nearest_api_calls": 0.0,
+        "avg_latency_ms": 0.0
+      }
+    }
+  ],
+  "summary": {
+    "tests_run": 3,
+    "total_runtime_ms": 4273.22
+  }
+}

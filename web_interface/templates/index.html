@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCollect - Système d'Optimisation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .metric-card { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .success-gradient { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .warning-gradient { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .danger-gradient { background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%); }
+        .card-hover { transition: all 0.3s ease; cursor: pointer; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .network-graph { width: 100%; height: 400px; background: #f8fafc; border-radius: 12px; position: relative; overflow: hidden; }
+        .node { position: absolute; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; cursor: pointer; transition: all 0.3s ease; }
+        .node:hover { transform: scale(1.2); z-index: 10; }
+        .node.depot { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .node.point { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .edge { position: absolute; background: #cbd5e1; transform-origin: left center; z-index: 1; }
+        .gantt-bar { height: 30px; border-radius: 6px; display: flex; align-items: center; padding: 0 10px; color: white; font-size: 12px; font-weight: 600; margin: 5px 0; }
+        .iot-sensor { padding: 15px; border-radius: 12px; margin: 10px 0; }
+        .iot-sensor.normal { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; }
+        .iot-sensor.warning { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; }
+        .iot-sensor.danger { background: linear-gradient(135deg, #ff0844 0%, #ffb199 100%); color: white; animation: pulse 1s infinite; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <nav class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-truck-moving text-3xl"></i>
+                    <div>
+                        <h1 class="text-2xl font-bold">EcoCollect</h1>
+                        <p class="text-sm opacity-80">Système d'Optimisation des Tournées</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/map" class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm hover:bg-opacity-30 transition">
+                        <i class="fas fa-map mr-2"></i>Carte Interactive
+                    </a>
+                    <span class="bg-white bg-opacity-20 px-4 py-2 rounded-full text-sm">
+                        <i class="fas fa-circle text-green-400 mr-2"></i>Système Opérationnel
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-6 py-8">
+        <div class="mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Tableau de Bord - 5 Niveaux</h2>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                <div class="metric-card rounded-2xl p-6 text-white card-hover" onclick="showLevel(1)">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-80">Niveau 1</p>
+                            <h3 class="text-2xl font-bold">Réseau</h3>
+                            <p class="text-sm mt-2">Graphe & Distances</p>
+                        </div>
+                        <i class="fas fa-project-diagram text-4xl opacity-50"></i>
+                    </div>
+                </div>
+                <div class="metric-card rounded-2xl p-6 text-white card-hover" onclick="showLevel(2)">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-80">Niveau 2</p>
+                            <h3 class="text-2xl font-bold">Affectation</h3>
+                            <p class="text-sm mt-2">Camion ↔ Zone</p>
+                        </div>
+                        <i class="fas fa-truck text-4xl opacity-50"></i>
+                    </div>
+                </div>
+                <div class="metric-card rounded-2xl p-6 text-white card-hover" onclick="showLevel(3)">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-80">Niveau 3</p>
+                            <h3 class="text-2xl font-bold">Planification</h3>
+                            <p class="text-sm mt-2">Créneaux Horaires</p>
+                        </div>
+                        <i class="fas fa-calendar-alt text-4xl opacity-50"></i>
+                    </div>
+                </div>
+                <div class="metric-card rounded-2xl p-6 text-white card-hover" onclick="showLevel(4)">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-80">Niveau 4</p>
+                            <h3 class="text-2xl font-bold">VRP</h3>
+                            <p class="text-sm mt-2">Tournées Optimales</p>
+                        </div>
+                        <i class="fas fa-route text-4xl opacity-50"></i>
+                    </div>
+                </div>
+                <div class="danger-gradient rounded-2xl p-6 text-white card-hover" onclick="showLevel(5)">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm opacity-80">Niveau 5</p>
+                            <h3 class="text-2xl font-bold">Temps Réel</h3>
+                            <p class="text-sm mt-2">IoT & Multi-Objectifs</p>
+                        </div>
+                        <i class="fas fa-broadcast-tower text-4xl opacity-50"></i>
+                    </div>
+                    <div class="mt-2 flex items-center">
+                        <span class="pulse-animation w-2 h-2 bg-white rounded-full mr-2"></span>
+                        <span class="text-xs">LIVE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="level-content" class="bg-white rounded-2xl shadow-lg p-8 min-h-[600px]">
+            <div class="text-center py-20">
+                <i class="fas fa-mouse-pointer text-6xl text-gray-300 mb-4"></i>
+                <h3 class="text-2xl font-bold text-gray-600">Sélectionnez un niveau pour commencer</h3>
+                <p class="text-gray-500 mt-2">Cliquez sur une carte ci-dessus pour explorer les fonctionnalités</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLevel = 0;
+        let simulationInterval = null;
+
+        function showLevel(level) {
+            currentLevel = level;
+            const content = document.getElementById('level-content');
+            if (simulationInterval) {
+                clearInterval(simulationInterval);
+                simulationInterval = null;
+            }
+            if (level === 1) renderLevel1(content);
+            else if (level === 2) renderLevel2(content);
+            else if (level === 3) renderLevel3(content);
+            else if (level === 4) renderLevel4(content);
+            else if (level === 5) renderLevel5(content);
+        }
+
+        function renderLevel1(container) {
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800">Niveau 1: Réseau Routier</h2>
+                        <p class="text-gray-600">Modélisation du graphe et calcul des distances optimales</p>
+                    </div>
+                    <button onclick="calculateLevel1()" class="gradient-bg text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition">
+                        <i class="fas fa-calculator mr-2"></i>Calculer Distances
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Visualisation du Graphe</h3>
+                        <div id="network-graph" class="network-graph shadow-inner">
+                            <div class="flex items-center justify-center h-full text-gray-400">
+                                Cliquez sur "Calculer Distances" pour visualiser
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Matrice des Distances</h3>
+                        <div id="distance-matrix">
+                            <table class="w-full text-sm border-collapse border">
+                                <thead class="bg-gray-100">
+                                    <tr>
+                                        <th class="p-3 text-left border">Point</th>
+                                        <th class="p-3 border">Dépôt</th>
+                                        <th class="p-3 border">Nord</th>
+                                        <th class="p-3 border">Centre</th>
+                                        <th class="p-3 border">Industriel</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="matrix-body">
+                                    <tr>
+                                        <td colspan="5" class="p-8 text-center text-gray-500 border">
+                                            En attente de calcul...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateLevel1() {
+            const result = {
+                sommets: {
+                    0: { x: 0, y: 0, nom: 'Dépôt' },
+                    1: { x: 2.5, y: 3.1, nom: 'Nord' },
+                    2: { x: 5.2, y: 4.8, nom: 'Centre' },
+                    3: { x: 7.8, y: 1.2, nom: 'Industriel' }
+                },
+                matrice_distances: [
+                    [0.0, 3.98, 8.18, 7.82],
+                    [3.98, 0.0, 4.2, 6.5],
+                    [8.18, 4.2, 0.0, 5.3],
+                    [7.82, 6.5, 5.3, 0.0]
+                ]
+            };
+            renderNetworkGraph(result.sommets);
+            renderDistanceMatrix(result.matrice_distances);
+        }
+
+        function renderNetworkGraph(sommets) {
+            const container = document.getElementById('network-graph');
+            container.innerHTML = '';
+            const width = container.offsetWidth;
+            const height = container.offsetHeight;
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const radius = Math.min(width, height) / 3;
+            const nodeIds = Object.keys(sommets).map(Number).sort((a, b) => a - b);
+            
+            nodeIds.forEach((id, index) => {
+                const angle = (index / nodeIds.length) * 2 * Math.PI - Math.PI / 2;
+                const x = centerX + radius * Math.cos(angle) - 20;
+                const y = centerY + radius * Math.sin(angle) - 20;
+                
+                const node = document.createElement('div');
+                node.className = `node ${id === 0 ? 'depot' : 'point'}`;
+                node.style.left = `${x}px`;
+                node.style.top = `${y}px`;
+                node.innerHTML = id;
+                node.title = sommets[id].nom;
+                container.appendChild(node);
+                
+                const label = document.createElement('div');
+                label.style.cssText = `position:absolute;left:${x}px;top:${y + 45}px;width:80px;text-align:center;font-size:12px;color:#64748b;`;
+                label.textContent = sommets[id].nom;
+                container.appendChild(label);
+            });
+        }
+
+        function renderDistanceMatrix(matrix) {
+            const tbody = document.getElementById('matrix-body');
+            tbody.innerHTML = '';
+            const labels = ['Dépôt (0)', 'Nord (1)', 'Centre (2)', 'Industriel (3)'];
+            
+            matrix.forEach((row, i) => {
+                const tr = document.createElement('tr');
+                tr.className = i % 2 === 0 ? 'bg-white' : 'bg-gray-50';
+                let html = `<td class="p-3 font-semibold border">${labels[i]}</td>`;
+                row.forEach((val, j) => {
+                    const isDiagonal = i === j;
+                    const colorClass = isDiagonal ? 'text-gray-400' : 'text-gray-800 font-semibold';
+                    const bgClass = isDiagonal ? 'bg-gray-100' : '';
+                    html += `<td class="p-3 text-center ${colorClass} ${bgClass} border">${val.toFixed(2)}</td>`;
+                });
+                tr.innerHTML = html;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderLevel2(container) {
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800">Niveau 2: Affectation Camion↔Zone</h2>
+                        <p class="text-gray-600">Optimisation bipartite avec contraintes de capacité</p>
+                    </div>
+                    <button onclick="calculateLevel2()" class="gradient-bg text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition">
+                        <i class="fas fa-calculator mr-2"></i>Calculer Affectation
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2">
+                        <h3 class="text-xl font-semibold mb-4">Visualisation de l'Affectation</h3>
+                        <div id="assignment-viz" class="bg-gray-50 rounded-xl p-6 min-h-[400px]">
+                            <div class="flex items-center justify-center h-full text-gray-400">
+                                Cliquez sur "Calculer Affectation" pour visualiser
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Statistiques</h3>
+                        <div class="space-y-4">
+                            <div class="bg-gray-50 rounded-xl p-4">
+                                <p class="text-sm text-gray-600">Camions Utilisés</p>
+                                <p class="text-2xl font-bold text-gray-800">3</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-xl p-4">
+                                <p class="text-sm text-gray-600">Charge Moyenne</p>
+                                <p class="text-2xl font-bold text-gray-800">2,333 kg</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-xl p-4">
+                                <p class="text-sm text-gray-600">Zones Non Affectées</p>
+                                <p class="text-2xl font-bold text-green-600">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateLevel2() {
+            const container = document.getElementById('assignment-viz');
+            container.innerHTML = '';
+            const affectation = [
+                { camion_id: 1, zones: [1, 3], charge: 2400, utilisation: 48, color: 'from-blue-400 to-blue-600' },
+                { camion_id: 2, zones: [2, 4], charge: 3100, utilisation: 62, color: 'from-green-400 to-green-600' },
+                { camion_id: 3, zones: [5], charge: 1500, utilisation: 30, color: 'from-purple-400 to-purple-600' }
+            ];
+            
+            affectation.forEach((aff) => {
+                const div = document.createElement('div');
+                div.className = 'mb-4 p-4 bg-white rounded-xl shadow-sm';
+                div.innerHTML = `
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-gradient-to-br ${aff.color} rounded-full flex items-center justify-center text-white font-bold">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Camion ${aff.camion_id}</h4>
+                                <p class="text-sm text-gray-500">${aff.utilisation}% utilisé</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-2xl font-bold text-gray-800">${aff.charge} kg</p>
+                            <div class="w-32 h-2 bg-gray-200 rounded-full mt-1">
+                                <div class="h-full bg-gradient-to-r from-green-400 to-green-600 rounded-full" style="width:${aff.utilisation}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${aff.zones.map(z => `<span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-sm font-semibold">Zone ${z}</span>`).join('')}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderLevel3(container) {
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800">Niveau 3: Planification Temporelle</h2>
+                        <p class="text-gray-600">Graphe triparti Camion↔Zone↔Créneau</p>
+                    </div>
+                    <button onclick="calculateLevel3()" class="gradient-bg text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition">
+                        <i class="fas fa-calendar-check mr-2"></i>Générer Plan
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    <div class="lg:col-span-3">
+                        <h3 class="text-xl font-semibold mb-4">Diagramme de Gantt Hebdomadaire</h3>
+                        <div id="gantt-chart" class="bg-white rounded-xl shadow-sm p-6 min-h-[400px]">
+                            <div class="flex items-center justify-center h-full text-gray-400">
+                                Cliquez sur "Générer Plan" pour visualiser
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Indicateurs</h3>
+                        <div class="space-y-4">
+                            <div class="metric-card rounded-xl p-4 text-white">
+                                <p class="text-sm opacity-80">Taux d'Occupation</p>
+                                <p class="text-3xl font-bold">85.3%</p>
+                            </div>
+                            <div class="success-gradient rounded-xl p-4 text-white">
+                                <p class="text-sm opacity-80">Respect Horaires</p>
+                                <p class="text-3xl font-bold">92.1%</p>
+                            </div>
+                            <div class="warning-gradient rounded-xl p-4 text-white">
+                                <p class="text-sm opacity-80">Congestion</p>
+                                <p class="text-3xl font-bold">1.15×</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateLevel3() {
+            const container = document.getElementById('gantt-chart');
+            const planification = {
+                lundi: [{ debut: '08:00', fin: '10:00', zone: 1 }, { debut: '10:30', fin: '12:30', zone: 2 }],
+                mardi: [{ debut: '08:00', fin: '11:00', zone: 3 }],
+                mercredi: [{ debut: '09:00', fin: '12:00', zone: 4 }],
+                jeudi: [{ debut: '08:00', fin: '10:00', zone: 5 }],
+                vendredi: [{ debut: '08:00', fin: '12:00', zone: 1 }]
+            };
+            const colors = ['from-blue-400 to-blue-600', 'from-green-400 to-green-600', 'from-purple-400 to-purple-600'];
+            
+            container.innerHTML = '';
+            Object.entries(planification).forEach(([jour, creneaux], idx) => {
+                const div = document.createElement('div');
+                div.className = 'mb-6';
+                let html = `<h4 class="font-bold text-gray-700 mb-3 capitalize">${jour}</h4><div class="space-y-2">`;
+                creneaux.forEach((c, i) => {
+                    html += `<div class="gantt-bar bg-gradient-to-r ${colors[i % colors.length]}"><span class="mr-3"><i class="fas fa-clock"></i> ${c.debut}-${c.fin}</span><span>Zone ${c.zone}</span></div>`;
+                });
+                html += '</div>';
+                div.innerHTML = html;
+                container.appendChild(div);
+            });
+        }
+
+        function renderLevel4(container) {
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800">Niveau 4: VRP Enrichi</h2>
+                        <p class="text-gray-600">Optimisation des tournées avec 2-Opt et Recherche Tabou</p>
+                    </div>
+                    <button onclick="calculateLevel4()" class="gradient-bg text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition">
+                        <i class="fas fa-route mr-2"></i>Optimiser Tournées
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2" id="tournees-container"></div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Performance</h3>
+                        <div class="space-y-4">
+                            <div class="success-gradient rounded-xl p-4 text-white">
+                                <p class="text-sm opacity-80">Distance Totale</p>
+                                <p class="text-3xl font-bold">78.3 km</p>
+                            </div>
+                            <div class="metric-card rounded-xl p-4 text-white">
+                                <p class="text-sm opacity-80">Taux d'Utilisation</p>
+                                <p class="text-3xl font-bold">88.5%</p>
+                            </div>
+                            <div class="warning-gradient rounded-xl p-4 text-white">
+                                <p class="text-sm opacity-80">Amélioration</p>
+                                <p class="text-3xl font-bold">23.7%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateLevel4() {
+            const container = document.getElementById('tournees-container');
+            container.innerHTML = '<h3 class="text-xl font-semibold mb-4">Tournées Optimisées</h3>';
+            const tournees = [
+                { camion: 1, points: [0, 3, 7, 2, 5, 0], distance: 24.5, duree: 185 },
+                { camion: 2, points: [0, 1, 4, 8, 0], distance: 28.3, duree: 165 },
+                { camion: 3, points: [0, 6, 9, 10, 0], distance: 25.5, duree: 155 }
+            ];
+            
+            tournees.forEach((t) => {
+                const div = document.createElement('div');
+                div.className = 'mb-4 p-4 bg-gray-50 rounded-xl';
+                div.innerHTML = `
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <h4 class="font-bold text-gray-800">Camion ${t.camion}</h4>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-green-600">${t.distance} km</p>
+                            <p class="text-sm text-gray-500">${t.duree} min</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2 text-sm">
+                        <span class="text-gray-500">Route:</span>
+                        <span class="bg-blue-100 text-blue-600 px-2 py-1 rounded">${t.points.join(' → ')}</span>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function renderLevel5(container) {
+            container.innerHTML = `
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800">Niveau 5: Simulation Temps Réel</h2>
+                        <p class="text-gray-600">IoT, Événements Dynamiques, Optimisation Multi-Objectifs</p>
+                    </div>
+                    <div class="flex space-x-3">
+                        <button onclick="startSimulation()" class="success-gradient text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition">
+                            <i class="fas fa-play mr-2"></i>Démarrer
+                        </button>
+                        <button onclick="stopSimulation()" class="danger-gradient text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition">
+                            <i class="fas fa-stop mr-2"></i>Arrêter
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-gray-50 rounded-xl p-4">
+                        <p class="text-sm text-gray-600">CO₂ Émis</p>
+                        <p class="text-2xl font-bold text-gray-800" id="co2-metric">0.0 kg</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-4">
+                        <p class="text-sm text-gray-600">Coût Total</p>
+                        <p class="text-2xl font-bold text-gray-800" id="cost-metric">0.0 €</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-4">
+                        <p class="text-sm text-gray-600">Satisfaction</p>
+                        <p class="text-2xl font-bold text-green-600" id="satisfaction-metric">100%</p>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-4">
+                        <p class="text-sm text-gray-600">Points Urgents</p>
+                        <p class="text-2xl font-bold text-red-600" id="urgent-metric">0</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Capteurs IoT en Temps Réel</h3>
+                        <div id="iot-sensors" class="space-y-3">
+                            <div class="iot-sensor normal">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold">Point 1</span>
+                                    <span>45% rempli</span>
+                                </div>
+                            </div>
+                            <div class="iot-sensor warning">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold">Point 2</span>
+                                    <span>78% rempli - Alerte</span>
+                                </div>
+                            </div>
+                            <div class="iot-sensor normal">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold">Point 3</span>
+                                    <span>32% rempli</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">Événements Récents</h3>
+                        <div id="events-log" class="bg-gray-50 rounded-xl p-4 h-64 overflow-y-auto">
+                            <p class="text-gray-400 text-sm">Démarrer la simulation pour voir les événements...</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function startSimulation() {
+            if (simulationInterval) return;
+            const eventsLog = document.getElementById('events-log');
+            eventsLog.innerHTML = '';
+            let co2 = 0, cost = 0, satisfaction = 100, urgent = 0, time = 360;
+            
+            simulationInterval = setInterval(() => {
+                time += 30;
+                co2 += Math.random() * 5;
+                cost += Math.random() * 10;
+                satisfaction = Math.max(70, satisfaction - Math.random() * 2);
+                urgent = Math.floor(Math.random() * 3);
+                
+                const hours = Math.floor(time / 60);
+                const mins = time % 60;
+                const timeStr = (hours < 10 ? '0' : '') + hours + ':' + (mins < 10 ? '0' : '') + mins;
+                
+                document.getElementById('co2-metric').textContent = co2.toFixed(1) + ' kg';
+                document.getElementById('cost-metric').textContent = cost.toFixed(1) + ' €';
+                document.getElementById('satisfaction-metric').textContent = satisfaction.toFixed(0) + '%';
+                document.getElementById('urgent-metric').textContent = urgent;
+                
+                if (Math.random() < 0.3) {
+                    const events = ['Trafic détecté', 'Capteur mis à jour', 'Demande spéciale', 'Retard détecté'];
+                    const event = events[Math.floor(Math.random() * events.length)];
+                    const div = document.createElement('div');
+                    div.className = 'mb-2 p-2 bg-white rounded text-sm';
+                    div.innerHTML = '<span class="text-gray-500">[' + timeStr + ']</span> <span class="font-semibold">' + event + '</span>';
+                    eventsLog.insertBefore(div, eventsLog.firstChild);
+                    if (eventsLog.children.length > 20) eventsLog.removeChild(eventsLog.lastChild);
+                }
+                
+                const sensors = document.querySelectorAll('.iot-sensor');
+                sensors.forEach(sensor => {
+                    const level = Math.floor(Math.random() * 100);
+                    const text = sensor.querySelector('span:last-child');
+                    if (level > 80) {
+                        sensor.className = 'iot-sensor danger';
+                        text.textContent = level + '% rempli - CRITIQUE';
+                    } else if (level > 60) {
+                        sensor.className = 'iot-sensor warning';
+                        text.textContent = level + '% rempli - Alerte';
+                    } else {
+                        sensor.className = 'iot-sensor normal';
+                        text.textContent = level + '% rempli';
+                    }
+                });
+                
+                if (time >= 1200) stopSimulation();
+            }, 1000);
+        }
+
+        function stopSimulation() {
+            if (simulationInterval) {
+                clearInterval(simulationInterval);
+                simulationInterval = null;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "affectation": [
+    {
+      "camion_id": 1,
+      "zones_affectees": [
+        3
+      ],
+      "charge_totale": 2000.0,
+      "cout_estime": 146.83,
+      "pourcentage_utilisation": 33.33
+    },
+    {
+      "camion_id": 2,
+      "zones_affectees": [
+        4,
+        2
+      ],
+      "charge_totale": 3300.0,
+      "cout_estime": 217.65,
+      "pourcentage_utilisation": 55.0
+    },
+    {
+      "camion_id": 3,
+      "zones_affectees": [
+        1,
+        5
+      ],
+      "charge_totale": 2000.0,
+      "cout_estime": 109.19,
+      "pourcentage_utilisation": 33.33
+    }
+  ],
+  "statistiques": {
+    "nombre_camions_utilises": 3,
+    "charge_moyenne": 2433.33,
+    "ecart_type_charge": 750.56,
+    "zones_non_affectees": [],
+    "cout_total": 741.73
+  }
+}

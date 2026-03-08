@@ -1,0 +1,54 @@
+{
+  "planification_hebdomadaire": {
+    "lundi": [
+      {
+        "creneau_id": 0,
+        "debut": "08:00",
+        "fin": "10:00",
+        "zone_id": 3,
+        "camion_id": 2
+      },
+      {
+        "creneau_id": 0,
+        "debut": "08:00",
+        "fin": "10:00",
+        "zone_id": 1,
+        "camion_id": 1
+      },
+      {
+        "creneau_id": 0,
+        "debut": "10:00",
+        "fin": "12:00",
+        "zone_id": 5,
+        "camion_id": 2
+      },
+      {
+        "creneau_id": 0,
+        "debut": "08:00",
+        "fin": "10:00",
+        "zone_id": 2,
+        "camion_id": 3
+      },
+      {
+        "creneau_id": 0,
+        "debut": "10:00",
+        "fin": "12:00",
+        "zone_id": 4,
+        "camion_id": 1
+      }
+    ],
+    "mardi": [],
+    "mercredi": [],
+    "jeudi": [],
+    "vendredi": [],
+    "samedi": [],
+    "dimanche": []
+  },
+  "indicateurs": {
+    "taux_occupation": 7.1,
+    "respect_horaires": 100.0,
+    "congestion_moyenne": 1.0,
+    "retard_moyen": 0.0
+  },
+  "timestamp": "2026-03-02T11:47:58.198710"
+}

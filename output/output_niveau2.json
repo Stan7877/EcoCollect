@@ -1,0 +1,29 @@
+{
+  "affectation": [
+    {
+      "camion_id": 1,
+      "zones_affectees": [
+        1,
+        2,
+        4
+      ],
+      "charge_totale": 2600,
+      "pourcentage_utilisation": 86.67
+    },
+    {
+      "camion_id": 2,
+      "zones_affectees": [
+        3,
+        5
+      ],
+      "charge_totale": 2400,
+      "pourcentage_utilisation": 96.0
+    }
+  ],
+  "statistiques": {
+    "nombre_camions_utilises": 2,
+    "charge_moyenne": 2500.0,
+    "zones_non_affectees": []
+  },
+  "timestamp": "2026-03-02T11:47:58.168816"
+}

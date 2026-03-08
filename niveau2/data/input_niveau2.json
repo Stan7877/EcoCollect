@@ -1,0 +1,67 @@
+{
+  "camions": [
+    {
+      "id": 1,
+      "capacite": 5000,
+      "cout_fixe": 200,
+      "zones_accessibles": [1, 2, 3],
+      "position_initiale": {"x": 0, "y": 0}
+    },
+    {
+      "id": 2,
+      "capacite": 6000,
+      "cout_fixe": 250,
+      "zones_accessibles": [2, 3, 4],
+      "position_initiale": {"x": 10, "y": 0}
+    },
+    {
+      "id": 3,
+      "capacite": 4000,
+      "cout_fixe": 180,
+      "zones_accessibles": [1, 4, 5],
+      "position_initiale": {"x": 5, "y": 10}
+    }
+  ],
+  "zones": [
+    {
+      "id": 1,
+      "points": [1, 2, 3],
+      "volume_moyen": 1200,
+      "centre": {"x": 3.5, "y": 4.2},
+      "frequence_collecte": "quotidien"
+    },
+    {
+      "id": 2,
+      "points": [4, 5],
+      "volume_moyen": 1500,
+      "centre": {"x": 8.0, "y": 3.0},
+      "frequence_collecte": "quotidien"
+    },
+    {
+      "id": 3,
+      "points": [6, 7, 8],
+      "volume_moyen": 2000,
+      "centre": {"x": 12.0, "y": 6.0},
+      "frequence_collecte": "hebdomadaire"
+    },
+    {
+      "id": 4,
+      "points": [9, 10],
+      "volume_moyen": 1800,
+      "centre": {"x": 15.0, "y": 2.0},
+      "frequence_collecte": "quotidien"
+    },
+    {
+      "id": 5,
+      "points": [11],
+      "volume_moyen": 800,
+      "centre": {"x": 2.0, "y": 8.0},
+      "frequence_collecte": "quotidien"
+    }
+  ],
+  "contraintes": {
+    "capacite_max_par_camion": 6000,
+    "zones_incompatibles": [[1, 2]],
+    "priorites": [{"zone_id": 1, "priorite": "haute"}]
+  }
+}

@@ -1,0 +1,8 @@
+VISUALISATION DES TOURNÉES (Format Texte)
+==================================================
+
+Camion 1:
+  Points: 0 → 10 → 2 → 7 → 3 → 9 → 5 → 8 → 6 → 4 → 1 → 0
+  Distance: 32.36 km
+  Durée: 115 min
+

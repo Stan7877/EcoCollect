@@ -1,0 +1,35 @@
+{
+  "depot": {
+    "id": 0,
+    "x": 0.0,
+    "y": 0.0,
+    "nom": "Centre de traitement"
+  },
+  "points_detail": [
+    {"id": 1, "x": 2.0, "y": 3.0, "nom": "Conteneur A", "volume": 120, "temps_service": 5},
+    {"id": 2, "x": 5.0, "y": 4.0, "nom": "Conteneur B", "volume": 150, "temps_service": 7},
+    {"id": 3, "x": 7.0, "y": 1.0, "nom": "Conteneur C", "volume": 100, "temps_service": 4},
+    {"id": 4, "x": 3.0, "y": 6.0, "nom": "Conteneur D", "volume": 180, "temps_service": 8},
+    {"id": 5, "x": 8.0, "y": 5.0, "nom": "Conteneur E", "volume": 130, "temps_service": 6},
+    {"id": 6, "x": 1.0, "y": 7.0, "nom": "Conteneur F", "volume": 110, "temps_service": 5},
+    {"id": 7, "x": 6.0, "y": 2.0, "nom": "Conteneur G", "volume": 140, "temps_service": 6},
+    {"id": 8, "x": 4.0, "y": 8.0, "nom": "Conteneur H", "volume": 160, "temps_service": 7},
+    {"id": 9, "x": 9.0, "y": 3.0, "nom": "Conteneur I", "volume": 90, "temps_service": 4},
+    {"id": 10, "x": 2.0, "y": 1.0, "nom": "Conteneur J", "volume": 170, "temps_service": 8}
+  ],
+  "configuration_vrp": {
+    "nombre_camions": 3,
+    "strategie_construction": "plus_proche_voisin",
+    "methode_amelioration": "2opt",
+    "critere_arret": {
+      "iterations": 100,
+      "stagnation": 10
+    }
+  },
+  "parametres_optimisation": {
+    "poids_distance": 1.0,
+    "poids_temps": 1.5,
+    "poids_equilibre": 0.8,
+    "penalite_retard": 10.0
+  }
+}

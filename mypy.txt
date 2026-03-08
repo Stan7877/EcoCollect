@@ -1,0 +1,13 @@
+﻿backend\routing\routing_service.py:10: error: Library stubs not installed for "requests"  [import-untyped]
+backend\routing\routing_service.py:10: note: Hint: "python3 -m pip install types-requests"
+backend\routing\routing_service.py:10: note: (or run "mypy --install-types" to install all missing stub packages)
+backend\routing\routing_service.py:10: note: See https://mypy.readthedocs.io/en/stable/running_mypy.html#missing-imports
+backend\services\level2_service.py:15: error: Need type annotation for "mapping"  [var-annotated]
+backend\services\level4_service.py:219: error: No overload variant of "int" matches argument type "object"  [call-overload]
+backend\services\level4_service.py:219: note: Possible overload variants:
+backend\services\level4_service.py:219: note:     def __new__(cls, str | Buffer | SupportsInt | SupportsIndex = ..., /) -> int
+backend\services\level4_service.py:219: note:     def __new__(cls, str | bytes | bytearray, /, base: SupportsIndex) -> int
+backend\services\level5_service.py:74: error: Argument 1 to "len" has incompatible type "object"; expected "Sized"  [arg-type]
+backend\app.py:6: error: Library stubs not installed for "flask_cors"  [import-untyped]
+backend\app.py:6: note: Hint: "python3 -m pip install types-Flask-Cors"
+Found 5 errors in 5 files (checked 30 source files)

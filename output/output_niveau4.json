@@ -1,0 +1,44 @@
+{
+  "tournees_optimisees": [
+    {
+      "camion_id": 1,
+      "points_ordre": [
+        0,
+        10,
+        1,
+        7,
+        3,
+        9,
+        5,
+        2,
+        8,
+        4,
+        6,
+        0
+      ],
+      "distance_totale": 31.75,
+      "duree_estimee": 113.0,
+      "charge_finale": 1410,
+      "heure_depart": "08:00",
+      "heure_retour_estimee": "09:53",
+      "couts": {
+        "carburant": 14.29,
+        "maintenance": 9.52,
+        "conducteur": 47.29,
+        "fixe": 50.0,
+        "total": 121.1
+      },
+      "faisable": true,
+      "raison_infaisabilite": ""
+    }
+  ],
+  "performance": {
+    "distance_totale": 31.75,
+    "taux_utilisation_camions": 7.8,
+    "amelioration_vs_initial": 8.5,
+    "nombre_tournees": 1,
+    "nombre_points_visites": 10,
+    "cout_total": 121.1
+  },
+  "timestamp": "2026-03-02T11:47:58.570021"
+}

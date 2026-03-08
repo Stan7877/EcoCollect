@@ -1,0 +1,195 @@
+{
+  "matrice_distances": [
+    [
+      0.0,
+      3.98,
+      7.08,
+      7.89,
+      8.2,
+      10.45
+    ],
+    [
+      3.98,
+      0.0,
+      3.19,
+      7.63,
+      4.22,
+      6.56
+    ],
+    [
+      7.08,
+      3.19,
+      0.0,
+      4.44,
+      7.41,
+      3.37
+    ],
+    [
+      7.89,
+      7.63,
+      4.44,
+      0.0,
+      7.38,
+      4.36
+    ],
+    [
+      8.2,
+      4.22,
+      7.41,
+      7.38,
+      0.0,
+      5.28
+    ],
+    [
+      10.45,
+      6.56,
+      3.37,
+      4.36,
+      5.28,
+      0.0
+    ]
+  ],
+  "chemins_calcules": [
+    {
+      "depart": 0,
+      "arrivee": 1,
+      "distance": 3.98,
+      "chemin": [
+        0,
+        1
+      ]
+    },
+    {
+      "depart": 0,
+      "arrivee": 2,
+      "distance": 7.08,
+      "chemin": [
+        0,
+        2
+      ]
+    },
+    {
+      "depart": 0,
+      "arrivee": 3,
+      "distance": 7.89,
+      "chemin": [
+        0,
+        3
+      ]
+    },
+    {
+      "depart": 0,
+      "arrivee": 4,
+      "distance": 8.2,
+      "chemin": [
+        0,
+        1,
+        4
+      ]
+    },
+    {
+      "depart": 0,
+      "arrivee": 5,
+      "distance": 10.45,
+      "chemin": [
+        0,
+        2,
+        5
+      ]
+    },
+    {
+      "depart": 1,
+      "arrivee": 2,
+      "distance": 3.19,
+      "chemin": [
+        1,
+        2
+      ]
+    },
+    {
+      "depart": 1,
+      "arrivee": 3,
+      "distance": 7.63,
+      "chemin": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "depart": 1,
+      "arrivee": 4,
+      "distance": 4.22,
+      "chemin": [
+        1,
+        4
+      ]
+    },
+    {
+      "depart": 1,
+      "arrivee": 5,
+      "distance": 6.56,
+      "chemin": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "depart": 2,
+      "arrivee": 3,
+      "distance": 4.44,
+      "chemin": [
+        2,
+        3
+      ]
+    },
+    {
+      "depart": 2,
+      "arrivee": 4,
+      "distance": 7.41,
+      "chemin": [
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "depart": 2,
+      "arrivee": 5,
+      "distance": 3.37,
+      "chemin": [
+        2,
+        5
+      ]
+    },
+    {
+      "depart": 3,
+      "arrivee": 4,
+      "distance": 7.38,
+      "chemin": [
+        3,
+        4
+      ]
+    },
+    {
+      "depart": 3,
+      "arrivee": 5,
+      "distance": 4.36,
+      "chemin": [
+        3,
+        5
+      ]
+    },
+    {
+      "depart": 4,
+      "arrivee": 5,
+      "distance": 5.28,
+      "chemin": [
+        4,
+        5
+      ]
+    }
+  ],
+  "timestamp": "2026-03-02T11:47:58.099527"
+}

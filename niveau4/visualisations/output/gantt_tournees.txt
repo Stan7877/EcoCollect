@@ -1,0 +1,8 @@
+DIAGRAMME DE GANTT (Format Texte)
+==================================================
+
+Camion 1:
+  Début: 08:00
+  Fin: 09:54
+  Durée: 115 min
+

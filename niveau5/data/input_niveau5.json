@@ -1,0 +1,72 @@
+{
+  "depot": {
+    "id": 0,
+    "x": 0.0,
+    "y": 0.0,
+    "nom": "Centre de traitement"
+  },
+  "points_collecte": [
+    {"id": 1, "x": 2.0, "y": 3.0, "nom": "Conteneur A"},
+    {"id": 2, "x": 5.0, "y": 4.0, "nom": "Conteneur B"},
+    {"id": 3, "x": 7.0, "y": 1.0, "nom": "Conteneur C"},
+    {"id": 4, "x": 3.0, "y": 6.0, "nom": "Conteneur D"},
+    {"id": 5, "x": 8.0, "y": 5.0, "nom": "Conteneur E"},
+    {"id": 6, "x": 1.0, "y": 7.0, "nom": "Conteneur F"},
+    {"id": 7, "x": 6.0, "y": 2.0, "nom": "Conteneur G"},
+    {"id": 8, "x": 4.0, "y": 8.0, "nom": "Conteneur H"},
+    {"id": 9, "x": 9.0, "y": 3.0, "nom": "Conteneur I"},
+    {"id": 10, "x": 2.0, "y": 1.0, "nom": "Conteneur J"}
+  ],
+  "simulation": {
+    "duree_jours": 1,
+    "pas_temps_minutes": 30,
+    "heure_debut": "06:00",
+    "heure_fin": "20:00",
+    "generer_evenements": true
+  },
+  "capteurs_iot": [
+    {
+      "point_id": 1,
+      "type": "ultrason",
+      "precision": 95,
+      "frequence_mise_a_jour": 5,
+      "seuils": {"avertissement": 70, "urgence": 90}
+    },
+    {
+      "point_id": 5,
+      "type": "ultrason",
+      "precision": 92,
+      "frequence_mise_a_jour": 5,
+      "seuils": {"avertissement": 75, "urgence": 95}
+    }
+  ],
+  "configuration_vrp": {
+    "nombre_camions": 3,
+    "strategie_construction": "plus_proche_voisin"
+  },
+  "objectifs": [
+    {"nom": "cout", "type": "minimiser", "poids": 0.3},
+    {"nom": "co2", "type": "minimiser", "poids": 0.3},
+    {"nom": "satisfaction", "type": "maximiser", "poids": 0.2},
+    {"nom": "equite", "type": "maximiser", "poids": 0.2}
+  ],
+  "evenements_aleatoires": [
+    {
+      "type": "panne_camion",
+      "probabilite": 0.05,
+      "duree_moyenne": 120,
+      "impact": "redistribution_points"
+    },
+    {
+      "type": "trafic_intense",
+      "probabilite": 0.15,
+      "zone": [1, 3, 5],
+      "impact": {"vitesse_reduite": 0.5}
+    },
+    {
+      "type": "demande_speciale",
+      "probabilite": 0.1,
+      "exemples": ["dechets_verre", "encombrants"]
+    }
+  ]
+}
