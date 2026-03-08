@@ -20,13 +20,13 @@
       },
       "performance": {
         "levels_ms": {
-          "niveau1": 27.78,
-          "niveau2": 0.64,
-          "niveau3": 0.43,
-          "niveau4": 32.71,
-          "niveau5": 1.11
+          "niveau1": 36.6,
+          "niveau2": 0.83,
+          "niveau3": 0.56,
+          "niveau4": 39.59,
+          "niveau5": 1.17
         },
-        "total_ms": 62.81
+        "total_ms": 78.9
       },
       "vrp": {
         "strategy": "optimized",
@@ -73,7 +73,7 @@
         "successful_routes": 5,
         "failed_routes": 0,
         "routing_success_rate_pct": 100.0,
-        "execution_time_ms": 32.67,
+        "execution_time_ms": 39.53,
         "routing_metrics": {
           "calls": 0.0,
           "cache_hits": 0.0,
@@ -114,13 +114,13 @@
       },
       "performance": {
         "levels_ms": {
-          "niveau1": 253.03,
-          "niveau2": 1.24,
-          "niveau3": 0.76,
-          "niveau4": 58.66,
-          "niveau5": 1.63
+          "niveau1": 298.25,
+          "niveau2": 1.65,
+          "niveau3": 0.98,
+          "niveau4": 71.5,
+          "niveau5": 2.09
         },
-        "total_ms": 315.66
+        "total_ms": 374.91
       },
       "vrp": {
         "strategy": "optimized",
@@ -197,7 +197,7 @@
         "successful_routes": 10,
         "failed_routes": 0,
         "routing_success_rate_pct": 100.0,
-        "execution_time_ms": 58.6,
+        "execution_time_ms": 71.42,
         "routing_metrics": {
           "calls": 0.0,
           "cache_hits": 0.0,
@@ -238,13 +238,13 @@
       },
       "performance": {
         "levels_ms": {
-          "niveau1": 1293.1,
-          "niveau2": 7.19,
-          "niveau3": 3.41,
-          "niveau4": 2582.34,
-          "niveau5": 7.31
+          "niveau1": 1608.5,
+          "niveau2": 8.79,
+          "niveau3": 4.21,
+          "niveau4": 3414.37,
+          "niveau5": 9.51
         },
-        "total_ms": 3894.75
+        "total_ms": 5046.81
       },
       "vrp": {
         "strategy": "optimized",
@@ -381,7 +381,7 @@
         "successful_routes": 20,
         "failed_routes": 0,
         "routing_success_rate_pct": 100.0,
-        "execution_time_ms": 2582.22,
+        "execution_time_ms": 3414.22,
         "routing_metrics": {
           "calls": 0.0,
           "cache_hits": 0.0,
@@ -405,6 +405,6 @@
   ],
   "summary": {
     "tests_run": 3,
-    "total_runtime_ms": 4273.22
+    "total_runtime_ms": 5500.62
   }
 }

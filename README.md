@@ -1,120 +1,83 @@
-# EcoCollect - Waste Collection Optimization Platform
+# EcoCollect — Waste Collection Route Optimization
 
-Production-ready academic platform for multi-level waste collection optimization and visual simulation.
+EcoCollect is a high-performance optimization platform designed to solve the **Capacitated Vehicle Routing Problem (CVRP)** specifically for urban waste collection. The platform combines a robust Python backend with a modern React/Leaflet frontend to simulate, optimize, and visualize multi-truck waste collection routes.
 
-## Key Features
-- 5-level backend optimization pipeline executed automatically at startup.
-- Realistic synthetic city data for Casablanca with land-bounded coordinates.
-- Collection point model with:
-  - `latitude`
-  - `longitude`
-  - `number_of_bins` (2 or 3)
-  - `total_weight_kg` (150-600)
-- Graph algorithms:
-  - Dijkstra
-  - Floyd-Warshall
-- VRP heuristics:
-  - Nearest Neighbor
-  - 2-opt improvement
-- OSRM road routing (decoded polyline geometry).
-- Truck animation on map routes.
-- Per-truck and fleet performance metrics.
+## 🎯 Problem Statement
+Urban waste collection is a complex logistical challenge. Inefficient routing leads to excessive fuel consumption, increased labor costs, and environmental impact. EcoCollect addresses this by optimizing the paths taken by a fleet of trucks to collect waste from scattered points while respecting truck capacities and maximizing efficiency.
 
-## Required Submission Experiments
-Integrated predefined tests:
+## 🧠 Implemented Algorithms
 
-1. `TEST 1` - 5 trucks / 50 points
-2. `TEST 2` - 10 trucks / 100 points
-3. `TEST 3` - 20 trucks / 500 points
+The platform utilizes a multi-stage optimization pipeline:
 
-Available in:
-- Frontend tab: **Required Tests**
-- API endpoints: `/api/experiments/*`
-- CLI script: `python scripts/run_required_tests.py`
+1.  **Dijkstra / OSRM**: Underlying road network routing is handled via OpenStreetMap (OSRM), which uses Dijkstra-based variants (like Contraction Hierarchies) to find the shortest legal road segments between points.
+2.  **Nearest Neighbour (NN)**: A greedy heuristic used to construct initial routes by always visiting the closest unvisited collection point.
+3.  **2-opt Improvement**: An iterative refinement algorithm that "untangles" routes by swapping edges, effectively reducing the total distance after an initial construction.
+4.  **Clarke–Wright Savings**: A global optimization strategy that starts with a "hub-and-spoke" model and merges routes based on the greatest distance "savings" achieved by combining them, while respecting vehicle capacity.
 
-## Quick Start
+## 🧪 Submission Test Scenarios
 
-### Windows
-```bat
-run_project.bat
+The project includes three mandatory scenarios to demonstrate scalability and algorithmic performance:
+
+| Scenario | Trucks | Collection Points | Focus |
+| :--- | :--- | :--- | :--- |
+| **Small** | 5 | 50 | Basic route feasibility |
+| **Medium** | 10 | 100 | Multi-truck coordination |
+| **Large** | 20 | 500 | High-scale optimization performance |
+
+## 📊 Performance Metrics
+
+EcoCollect tracks three core KPIs to evaluate route quality:
+
+-   **Total Distance (km)**: The sum of all road segments traveled by the fleet.
+-   **Collected Waste (kg)**: The total weight of waste removed from the city (enforced at 150–600 kg per point).
+-   **Efficiency (tons/km)**: The primary metric of success, calculated as:
+    `tons_per_km = (Total Waste in kg / 1000) / Total Distance in km`
+
+## 🚀 Getting Started
+
+### 1. One-Command Launch (Recommended)
+The project includes an orchestrator script that installs dependencies and starts both servers:
+```powershell
+python start.py
 ```
 
-### Linux/macOS
-```bash
-chmod +x run_project.sh
-./run_project.sh
-```
+### 2. Manual Execution
+If you prefer running components separately:
 
-Then open:
-- Frontend: `http://localhost:5173`
-- Backend: `http://localhost:5000`
-
-## Manual Setup
+**Backend:**
 ```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
 python -m pip install -r requirements.txt
-python -m pip install -r backend/requirements.txt
-cd frontend && npm install && cd ..
 python app.py
 ```
 
-In another terminal:
+**Frontend:**
 ```bash
 cd frontend
-npm run dev -- --host 0.0.0.0 --port 5173
+npm install
+npm run dev
 ```
 
-## Run Tests
+### 3. CLI Test Suite (Offline)
+To run the required experiments and see raw metrics in your terminal:
 ```bash
-python -m pytest -q
+python start.py --tests-only
 ```
 
-## Run Required Experiment Batch (CLI)
-```bash
-python scripts/run_required_tests.py
-```
-Fast offline mode is default for reliability. Use live OSRM routing with:
-```bash
-python scripts/run_required_tests.py --online
-```
+## 🖥️ Frontend & Analytics
+-   **Interactive Map**: A 60fps fluid visualization using Leaflet, featuring smooth truck animations that follow road curvatures.
+-   **Analytics Dashboard**: Real-time charts showing truck utilization, distance distribution, and fleet-wide efficiency.
+-   **Scenario Selector**: Toggle between the 50, 100, and 500 point benchmarks instantly.
 
-Output file:
-- `output/required_experiments_results.json`
+## 🏗️ Project Architecture
 
-## API Endpoints (Main)
-- `GET /api/niveau1`
-- `GET /api/niveau2`
-- `GET /api/niveau3`
-- `GET /api/niveau4`
-- `GET /api/niveau5`
-- `GET /api/snapshot`
-- `POST /api/simulation/start`
-- `POST /api/simulation/stop`
-- `POST /api/experiments/run` (custom or predefined via `test_id`)
-- `POST /api/experiments/run-all`
-- `GET /api/experiments/predefined`
+-   **`backend/`**: Flask-based REST API.
+    -   **`services/`**: Level 1-5 optimization pipeline logic.
+    -   **`routing/`**: OSRM integration and polyline decoding.
+    -   **`utils/`**: Geometric calculations (Haversine).
+-   **`frontend/`**: Vite + React + Leaflet.
+    -   **`components/`**: Custom high-performance animation layers.
+-   **`scripts/`**: Batch execution and validation scripts.
+-   **`data/`**: Configuration and synthetic city datasets.
 
-## Project Structure
-```text
-backend/
-frontend/
-config/
-data/
-tests/
-documentation/
-AI_conversations/
-scripts/
-run_project.bat
-run_project.sh
-```
 
-## Documentation
-- Algorithm report: `documentation/ALGORITHMS_REPORT.md`
-- Demo guide: `documentation/DEMO_GUIDE.md`
 
-## AI Transparency
-- `AI_conversations/README.md`
-- `AI_conversations/conversation_summary.md`
-
-Add raw exported AI transcripts to this folder if your professor requires full logs.
